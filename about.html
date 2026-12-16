@@ -40,7 +40,7 @@
     <div class="container">
         <nav>
             <a href="index.html" class="logo-container">
-                <img src="images/logo.jpeg" alt="Logo" class="brand-logo" onerror="this.src='images/logo.png'">
+                <img src="images/logo.jpeg" alt="Logo" class="brand-logo" onerror="this.onerror=null;this.style.display='none'">
                 <span class="brand-name">HarshCode<span>.Studio</span></span>
             </a>
 
@@ -200,10 +200,7 @@
     // Elegant avatar fallback if local profile picture fails to load
     function handleProfileFallback(img) {
         img.onerror = null;
-        img.src = 'images/my-profile.jpg';
-        img.onerror = function() {
-            this.parentElement.innerHTML = '<div class="avatar-fallback-text">HC</div>';
-        };
+        img.parentElement.innerHTML = '<div class="avatar-fallback-text">HC</div>';
     }
 
     const srishtiKB = [

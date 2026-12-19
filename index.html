@@ -413,24 +413,25 @@
 </footer>
 
 <div id="srishti-chatbot-widget">
-    <button id="srishti-chat-toggle" aria-label="Chat"><span>✨</span></button>
+    <button id="srishti-chat-toggle" aria-label="Open Srishti Assistant"><span id="srishti-toggle-icon">✨</span></button>
     <div id="srishti-chat-window">
         <div class="srishti-chat-header">
             <div class="srishti-avatar">🌸</div>
-            <div><h4>Srishti</h4><span>Online</span></div>
+            <div><h4 style="margin:0; font-size:0.95rem;">Srishti Assistant</h4><span style="font-size:0.75rem; color:#38bdf8;">Online | HarshCode Studio</span></div>
         </div>
         <div class="srishti-chat-body" id="srishtiChatBody">
             <div class="srishti-msg bot-msg">
-                Hi! Mera naam Srishti hai. Website development, pricing ya Harsh ke baare me sawaal karein!
+                Hello! MERA NAAM SRISHTI HAI. Main HarshCode Studio ki AI assistant hoon. Website development, pricing, timelines ya Harsh Chaudhary Tomar ke baare me kuch bhi poochein!
             </div>
             <div class="srishti-quick-chips">
-                <button onclick="srishtiAsk('Cost?')">💰 Cost</button>
-                <button onclick="srishtiAsk('Tech Stack?')">⚡ Tech</button>
-                <button onclick="srishtiAsk('Contact?')">📞 Contact</button>
+                <button onclick="triggerSrishti('Website Banwane Ka Cost?')">💰 Cost</button>
+                <button onclick="triggerSrishti('Tech Stack Kya Use Karte Ho?')">⚡ Tech Stack</button>
+                <button onclick="triggerSrishti('Kitna Time Lagta Hai?')">⏱️ Timeline</button>
+                <button onclick="triggerSrishti('Direct Harsh Se Kaise Contact Karein?')">📞 Contact</button>
             </div>
         </div>
         <form id="srishtiChatForm" class="srishti-chat-footer">
-            <input type="text" id="srishtiInput" placeholder="Message..." autocomplete="off">
+            <input type="text" id="srishtiInput" placeholder="Sawaal likhein..." required autocomplete="off">
             <button type="submit" id="srishtiSendBtn">➤</button>
         </form>
     </div>
@@ -445,11 +446,19 @@
         document.getElementById("pagesDropdown").classList.remove("active");
     });
 
-    const video = document.getElementById("heroVideoPlayer");
-    if (video) {
-        video.muted = true;
-        video.play().catch(e => console.log('Video autoplay blocked'));
+    // Elegant avatar fallback if local profile picture fails to load
+    function handleProfileFallback(img) {
+        img.onerror = null;
+        img.parentElement.innerHTML = '<div class="avatar-fallback-text">HC</div>';
     }
+
+    const srishtiKB = [
+        { k: ["cost", "price", "kitne", "paisa", "rate", "fees"], r: "Website pricing estimate:<br>• <strong>Landing Page / Portfolio:</strong> ₹2,500 – ₹5,000<br>• <strong>Business Multi-Page Website:</strong> ₹6,000 – ₹12,000<br>• <strong>Custom Cloud Web App:</strong> ₹12,000+.<br>Direct enquiry ke liye Contact page visit karein!" },
+        { k: ["tech", "stack", "technology", "code", "database", "supabase"], r: "HarshCode Studio modern stack use karta hai:<br>• <strong>Frontend:</strong> HTML5, CSS3, Modern JavaScript (ES6+), Tailwind CSS.<br>• <strong>Database:</strong> Supabase (Real-Time Cloud PostgreSQL), IndexedDB.<br>• <strong>Security:</strong> SHA-256 Cryptographic Auth." },
+        { k: ["time", "kitne din", "duration", "timeline", "kab tak"], r: "Standard project timeline:<br>• <strong>Single Page / Portfolio:</strong> 24 se 48 ghante.<br>• <strong>Full Business Website:</strong> 3 se 5 din.<br>• <strong>Custom Web App:</strong> 7 se 10 din." },
+        { k: ["contact", "harsh", "number", "call", "whatsapp", "phone"], r: "Direct Harsh Chaudhary Tomar se judne ke liye:<br>• <strong>Call / WhatsApp:</strong> +91 94120 78091<br>• <strong>Instagram:</strong> @yubanshh_chaudhary01<br>• <strong>Email:</strong> yubanshhsalklan@gmail.com<br>• <strong>Address:</strong> NEAR CO OFFICE , SHAHABAD ROAD BILARI" },
+        { k: ["mobile", "responsive", "phone", "tablet"], r: "Haan! HarshCode Studio ki banayi gayi har website 100% mobile-friendly aur responsive hoti hai jo har phone aur screen par smooth chalti hai." }
+    ];
 
     const toggleBtn = document.getElementById("srishti-chat-toggle");
     const chatWin = document.getElementById("srishti-chat-window");
@@ -457,9 +466,11 @@
     const chatForm = document.getElementById("srishtiChatForm");
     const chatInput = document.getElementById("srishtiInput");
 
-    toggleBtn.addEventListener("click", () => {
-        chatWin.style.display = chatWin.style.display === "flex" ? "none" : "flex";
-    });
+    function toggleChat(forceOpen = false) {
+        const isHidden = chatWin.style.display === "none" || chatWin.style.display === "";
+        chatWin.style.display = (forceOpen || isHidden) ? "flex" : "none";
+    }
+    toggleBtn.addEventListener("click", () => toggleChat());
 
     function addMessage(msg, sender) {
         const div = document.createElement("div");
@@ -469,20 +480,31 @@
         chatBody.scrollTop = chatBody.scrollHeight;
     }
 
-    window.srishtiAsk = function(q) {
-        addMessage(q, "user");
+    function processQuestion(query) {
+        const lower = query.toLowerCase();
+        let answer = null;
+        for (let item of srishtiKB) {
+            if (item.k.some(key => lower.includes(key))) { answer = item.r; break; }
+        }
         setTimeout(() => {
-            addMessage("Great question! Harsh se contact karne ke liye call karein: <strong>+91 94120 78091</strong>", "bot");
+            addMessage(answer || "Yeh badhiya sawaal hai! Is requirement ke liye aap direct Harsh se <strong>+91 94120 78091</strong> par call/WhatsApp karein ya <a href='contact.html' style='color:#0284c7; font-weight:bold;'>Contact Page</a> dekhein.", "bot");
         }, 300);
-    };
+    }
 
     chatForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const text = chatInput.value.trim();
         if (!text) return;
+        addMessage(text, "user");
         chatInput.value = "";
-        srishtiAsk(text);
+        processQuestion(text);
     });
+
+    window.triggerSrishti = function(questionText) {
+        toggleChat(true);
+        addMessage(questionText, "user");
+        processQuestion(questionText);
+    };
 </script>
 </body>
 </html>

@@ -6,6 +6,96 @@
     <title>Customer Reviews | HarshCode Studio</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .rating-summary-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.2rem 1.6rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+        .rating-big-score {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .rating-big-score strong {
+            font-size: 2rem;
+            font-family: var(--font-code);
+            color: var(--text-dark);
+        }
+        .review-text {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.65;
+            margin-bottom: 1.2rem;
+            white-space: pre-line;
+        }
+        .client-details h4 {
+            font-size: 0.98rem;
+            color: var(--text-dark);
+        }
+        .client-details span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .verified-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.12);
+            color: #059669;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-family: var(--font-code);
+            margin-left: 6px;
+        }
+        .write-review-card {
+            max-width: 720px;
+            margin: 3.5rem auto 0 auto;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--accent);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+        .star-picker {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+        .star-btn {
+            background: none;
+            border: none;
+            font-size: 1.9rem;
+            cursor: pointer;
+            color: #cbd5e1;
+            transition: transform 0.15s ease, color 0.15s ease;
+            padding: 0 2px;
+        }
+        .star-btn.active {
+            color: var(--star);
+        }
+        .star-btn:hover {
+            transform: scale(1.15);
+        }
+        .star-label {
+            margin-left: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: var(--font-code);
+        }
+    </style>
 </head>
 <body>
 
@@ -28,6 +118,7 @@
                         <a href="gallery.html">Gallery</a>
                         <a href="feed.html">Posts</a>
                         <a href="reviews.html" class="active" style="background: var(--accent); color: #fff;">Reviews</a>
+                        <a href="track.html">🚀 Track Project</a>
                         <a href="login.html">👤 Admin Portal</a>
                     </div>
                 </li>
@@ -39,12 +130,26 @@
     <section class="section">
         <div class="container">
             <div class="section-header">
-                <h2>Client Feedback & Reviews</h2>
+                <h2>Client Feedback &amp; Reviews</h2>
                 <p>Dekhiye hamare clients ka kaam aur delivery ke baare me kya kehna hai.</p>
             </div>
 
-            <div class="grid">
-                <div class="review-card">
+            <!-- Live Rating Summary Bar -->
+            <div class="rating-summary-bar">
+                <div class="rating-big-score">
+                    <strong id="avgRatingText">5.0</strong>
+                    <div>
+                        <div class="stars" style="margin: 0; font-size: 1.15rem;">★★★★★</div>
+                        <span id="totalReviewsText" style="font-size: 0.84rem; color: var(--text-muted);">Verified Client Reviews</span>
+                    </div>
+                </div>
+                <a href="#write-review" class="btn" style="padding: 0.6rem 1.2rem; font-size: 0.86rem;">✍️ Write a Review</a>
+            </div>
+
+            <!-- Reviews Grid (Live Supabase Approved Reviews + Featured Reviews) -->
+            <div class="grid" id="reviewsGrid">
+                <!-- Live approved reviews from Supabase will be prepended here -->
+                <div class="review-card static-review" data-rating="5">
                     <div class="stars">★★★★★</div>
                     <p class="review-text">"Harsh bhai ne meri dukaan ke liye bahut badiya responsive website banayi. Mobile me load hone me bilkul time nahi leti. Kaam time par deliver kiya!"</p>
                     <div class="client-info">
@@ -56,7 +161,7 @@
                     </div>
                 </div>
 
-                <div class="review-card">
+                <div class="review-card static-review" data-rating="5">
                     <div class="stars">★★★★★</div>
                     <p class="review-text">"Best developer for portfolio websites. Clean look, modern animations aur har cheez detail me samjhate hain. Highly recommended!"</p>
                     <div class="client-info">
@@ -68,7 +173,7 @@
                     </div>
                 </div>
 
-                <div class="review-card">
+                <div class="review-card static-review" data-rating="5">
                     <div class="stars">★★★★★</div>
                     <p class="review-text">"Student hone ke baad bhi inka technical knowledge aur professionalism top-notch hai. Budget friendly aur solid quality code mila."</p>
                     <div class="client-info">
@@ -80,7 +185,7 @@
                     </div>
                 </div>
 
-                <div class="review-card">
+                <div class="review-card static-review" data-rating="5">
                     <div class="stars">★★★★★</div>
                     <p class="review-text">"Contact form aur gallery ka layout kaafi stylish hai. Mujhe apne business ke online presence me bohot fayda hua. Great experience!"</p>
                     <div class="client-info">
@@ -92,6 +197,46 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Write a Review Form -->
+            <div class="write-review-card" id="write-review">
+                <h3 style="font-size: 1.4rem; color: var(--text-dark);">✍️ Share Your Experience</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; margin-bottom: 1.4rem;">
+                    Apna honest feedback dein. Admin verification ke baad aapka review yahan live show hoga.
+                </p>
+
+                <form id="reviewSubmitForm">
+                    <div class="form-group">
+                        <label>Your Rating *</label>
+                        <div class="star-picker" id="starPicker">
+                            <button type="button" class="star-btn active" data-val="1">★</button>
+                            <button type="button" class="star-btn active" data-val="2">★</button>
+                            <button type="button" class="star-btn active" data-val="3">★</button>
+                            <button type="button" class="star-btn active" data-val="4">★</button>
+                            <button type="button" class="star-btn active" data-val="5">★</button>
+                            <span id="starLabel" class="star-label">5/5 — Excellent</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="revName">Your Name *</label>
+                        <input type="text" id="revName" placeholder="e.g. Rahul Sharma" required maxlength="60">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="revRole">Business / Role</label>
+                        <input type="text" id="revRole" placeholder="e.g. Shop Owner, Bilari" maxlength="60">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="revText">Your Review *</label>
+                        <textarea id="revText" rows="4" placeholder="HarshCode Studio ke sath aapka experience kaisa raha?" required maxlength="500"></textarea>
+                    </div>
+
+                    <button type="submit" id="revSubmitBtn" class="btn" style="width: 100%;">Submit Review ⭐</button>
+                    <div id="revStatusMsg" class="status-msg"></div>
+                </form>
+            </div>
         </div>
     </section>
 
@@ -100,7 +245,7 @@
         <div class="footer-grid">
             <div class="footer-col">
                 <h4>HarshCode Studio</h4>
-                <p>Student & Professional Web Developer. Mai fast, clean aur 100% mobile-friendly business websites create karta hu jo aapke brand ko stand out karein.</p>
+                <p>Student &amp; Professional Web Developer. Mai fast, clean aur 100% mobile-friendly business websites create karta hu jo aapke brand ko stand out karein.</p>
                 <p style="color: #64748b; font-size: 0.85rem;">📍 NEAR CO OFFICE , SHAHABAD ROAD BILARI</p>
             </div>
             <div class="footer-col">
@@ -110,8 +255,9 @@
                     <li><a href="about.html">→ About Me</a></li>
                     <li><a href="services.html">→ Services</a></li>
                     <li><a href="gallery.html">→ Photo Gallery</a></li>
-                    <li><a href="feed.html">→ Posts & Updates</a></li>
+                    <li><a href="feed.html">→ Posts &amp; Updates</a></li>
                     <li><a href="reviews.html">→ Customer Reviews</a></li>
+                    <li><a href="track.html">→ Track Project</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -128,7 +274,7 @@
                 <h4>Direct Connect</h4>
                 <div class="footer-contact-item">
                     <span>📞</span>
-                    <div><strong style="display:block; font-size: 0.85rem; color:#94a3b8;">Phone:</strong><a href="tel:9412078091">+91 9412078091</a></div>
+                    <div><strong style="display:block; font-size: 0.85rem; color:#94a3b8;">Phone:</strong><a href="tel:9412078091">+91 94120 78091</a></div>
                 </div>
                 <div class="footer-contact-item">
                     <span>✉️</span>
@@ -182,6 +328,143 @@
         document.getElementById("pagesDropdown").classList.remove("active");
     });
 
+    const SUPABASE_URL = "https://rbbryqshvycrstzrtytp.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJiYnJ5cXNodnljcnN0enJ0eXRwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3MTI1MjYsImV4cCI6MjEwNDI4ODUyNn0.WzH2ju9G2nW8iOKnh77OFF0N3G0ECHx1iLBjcPISItc";
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    function renderStars(count) {
+        const n = Math.min(5, Math.max(1, Number(count) || 5));
+        return "★".repeat(n) + "☆".repeat(5 - n);
+    }
+
+    // Star Rating Picker
+    let selectedRating = 5;
+    const starLabels = {
+        1: "1/5 — Needs Improvement",
+        2: "2/5 — Fair",
+        3: "3/5 — Good",
+        4: "4/5 — Very Good",
+        5: "5/5 — Excellent"
+    };
+
+    document.querySelectorAll("#starPicker .star-btn").forEach(btn => {
+        btn.addEventListener("click", function() {
+            selectedRating = Number(this.getAttribute("data-val"));
+            document.querySelectorAll("#starPicker .star-btn").forEach(b => {
+                b.classList.toggle("active", Number(b.getAttribute("data-val")) <= selectedRating);
+            });
+            document.getElementById("starLabel").innerText = starLabels[selectedRating];
+        });
+    });
+
+    function updateRatingSummary(liveReviews) {
+        const staticCards = document.querySelectorAll(".static-review");
+        let totalCount = staticCards.length + liveReviews.length;
+        let totalScore = 0;
+        staticCards.forEach(c => totalScore += Number(c.getAttribute("data-rating")) || 5);
+        liveReviews.forEach(r => totalScore += Math.min(5, Math.max(1, Number(r.rating) || 5)));
+        const avg = totalCount > 0 ? (totalScore / totalCount).toFixed(1) : "5.0";
+        document.getElementById("avgRatingText").innerText = avg;
+        document.getElementById("totalReviewsText").innerText = `Based on ${totalCount} verified client reviews`;
+    }
+
+    // Load Approved Live Reviews from Supabase
+    async function loadApprovedReviews() {
+        const grid = document.getElementById("reviewsGrid");
+        try {
+            const { data: reviews, error } = await supabaseClient
+                .from("client_reviews")
+                .select("*")
+                .eq("status", "approved")
+                .order("id", { ascending: false });
+
+            if (error) throw error;
+            const liveList = reviews || [];
+
+            // Remove old dynamically rendered cards if reloading
+            grid.querySelectorAll(".live-review-card").forEach(el => el.remove());
+
+            // Prepend newest approved reviews at the top
+            const firstStatic = grid.firstElementChild;
+            liveList.forEach(rev => {
+                const initial = (rev.client_name || "C").trim().charAt(0).toUpperCase();
+                const card = document.createElement("div");
+                card.className = "review-card live-review-card";
+                card.innerHTML = `
+                    <div class="stars">${renderStars(rev.rating)}</div>
+                    <p class="review-text">"${escapeHtml(rev.review_text)}"</p>
+                    <div class="client-info">
+                        <div class="client-avatar">${escapeHtml(initial)}</div>
+                        <div class="client-details">
+                            <h4>${escapeHtml(rev.client_name)} <span class="verified-badge">✓ Verified</span></h4>
+                            <span>${escapeHtml(rev.client_role || "Verified Client")}${rev.created_date ? " • " + escapeHtml(rev.created_date) : ""}</span>
+                        </div>
+                    </div>
+                `;
+                grid.insertBefore(card, firstStatic);
+            });
+
+            updateRatingSummary(liveList);
+        } catch (err) {
+            console.error("Reviews fetch error:", err);
+            updateRatingSummary([]);
+        }
+    }
+
+    // Submit New Review (Saved as 'pending' until Admin Approves)
+    document.getElementById("reviewSubmitForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const btn = document.getElementById("revSubmitBtn");
+        const msgEl = document.getElementById("revStatusMsg");
+        btn.disabled = true;
+        btn.innerText = "Submitting...";
+        msgEl.className = "status-msg";
+
+        const newReview = {
+            id: Date.now(),
+            client_name: document.getElementById("revName").value.trim(),
+            client_role: document.getElementById("revRole").value.trim() || "Client",
+            rating: selectedRating,
+            review_text: document.getElementById("revText").value.trim(),
+            status: "pending",
+            created_date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+        };
+
+        try {
+            const { error } = await supabaseClient
+                .from("client_reviews")
+                .insert([newReview]);
+
+            if (error) throw error;
+
+            msgEl.innerText = "✅ Shukriya! Aapka review submit ho gaya hai. Admin approval ke baad yeh yahan live dikhega.";
+            msgEl.className = "status-msg success";
+            this.reset();
+            selectedRating = 5;
+            document.querySelectorAll("#starPicker .star-btn").forEach(b => b.classList.add("active"));
+            document.getElementById("starLabel").innerText = starLabels[5];
+        } catch (err) {
+            msgEl.innerText = "❌ Submit error: " + (err.message || "Please try again.");
+            msgEl.className = "status-msg error";
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Submit Review ⭐";
+        }
+    });
+
+    loadApprovedReviews();
+
+    // Srishti Chatbot
     const srishtiKB = [
         { k: ["cost", "price", "kitne", "paisa", "rate", "fees"], r: "Website pricing estimate:<br>• <strong>Landing Page / Portfolio:</strong> ₹2,500 – ₹5,000<br>• <strong>Business Multi-Page Website:</strong> ₹6,000 – ₹12,000<br>• <strong>Custom Cloud Web App:</strong> ₹12,000+.<br>Direct enquiry ke liye Contact page visit karein!" },
         { k: ["tech", "stack", "technology", "code", "database", "supabase"], r: "HarshCode Studio modern stack use karta hai:<br>• <strong>Frontend:</strong> HTML5, CSS3, Modern JavaScript (ES6+), Tailwind CSS.<br>• <strong>Database:</strong> Supabase (Real-Time Cloud PostgreSQL), IndexedDB.<br>• <strong>Security:</strong> SHA-256 Cryptographic Auth." },

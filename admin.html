@@ -7,6 +7,123 @@
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+    <style>
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 1.8rem;
+        }
+        .admin-tab-btn {
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 0.86rem;
+            cursor: pointer;
+            font-family: var(--font-code);
+            transition: all 0.2s ease;
+        }
+        .admin-tab-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            box-shadow: 0 6px 16px var(--accent-glow);
+        }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+        .compress-stats {
+            color: #38bdf8;
+            font-size: 0.78rem;
+            margin-top: 6px;
+            font-family: var(--font-code);
+        }
+        .remove-img-btn {
+            margin-top: 8px;
+            background: #ef4444;
+            color: #ffffff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .section-highlight-card {
+            border-top: 4px solid var(--accent);
+        }
+        .badge-count {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.22);
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            margin-left: 5px;
+        }
+        .admin-tab-btn:not(.active) .badge-count {
+            background: rgba(2, 132, 199, 0.12);
+            color: var(--accent);
+        }
+        .badge-count.pending-alert {
+            background: #f59e0b !important;
+            color: #ffffff !important;
+        }
+        .two-col-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .project-admin-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.4rem;
+            margin-bottom: 1.2rem;
+            box-shadow: var(--card-shadow);
+        }
+        .project-inline-controls {
+            display: grid;
+            grid-template-columns: 1fr 110px 1.2fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .project-inline-controls input,
+        .project-inline-controls select {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            font-size: 0.88rem;
+        }
+        .review-status-pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            font-family: var(--font-code);
+        }
+        .review-status-pill.pending {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+        .review-status-pill.approved {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+        }
+        @media (max-width: 680px) {
+            .two-col-form,
+            .project-inline-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -28,6 +145,7 @@
                             <a href="gallery.html">Gallery</a>
                             <a href="feed.html">Posts</a>
                             <a href="reviews.html">Reviews</a>
+                            <a href="track.html">🚀 Track Project</a>
                             <a href="admin.html" class="active">👤 Admin Dashboard</a>
                         </div>
                     </li>
@@ -39,58 +157,214 @@
     <main class="section">
         <div class="container">
             
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 2rem; background: var(--white); padding: 1.2rem 1.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--card-shadow);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1.8rem; background: var(--white); padding: 1.2rem 1.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--card-shadow);">
                 <div>
                     <h2 style="font-size: 1.4rem; color: var(--text-dark);">Admin Cloud Dashboard</h2>
-                    <p style="color: var(--text-muted); font-size: 0.85rem; font-family: var(--font-code);">Engine: Supabase Real-Time Cloud (Zero Expiry)</p>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; font-family: var(--font-code);">Engine: Supabase Real-Time Cloud (All-in-One Control)</p>
                 </div>
                 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                    <a href="index.html" class="btn-back-home">Home</a>
-                    <a href="feed.html" class="btn btn-outline" target="_blank" style="padding: 6px 12px; font-size: 0.85rem;">Live Feed</a>
+                    <a href="track.html" class="btn-back-home" target="_blank">Tracker ↗</a>
+                    <a href="reviews.html" class="btn btn-outline" target="_blank" style="padding: 6px 12px; font-size: 0.85rem;">Reviews ↗</a>
                     <button onclick="logout()" class="btn" style="background:#dc2626; padding: 6px 12px; font-size: 0.85rem;">Logout 🚪</button>
                 </div>
             </div>
 
-            <!-- Create Post Card -->
-            <section class="card" style="max-width: 700px; margin: 0 auto 2.5rem auto;">
-                <h3>Create New Public Post</h3>
-                <form id="postForm" style="margin-top: 1rem;">
-                    <div class="form-group">
-                        <label for="postTitle">Post Title</label>
-                        <input type="text" id="postTitle" placeholder="e.g. New Project Completed!" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="postTag">Category / Tag</label>
-                        <select id="postTag">
-                            <option value="Web Project">Web Project</option>
-                            <option value="Announcement">Announcement</option>
-                            <option value="Coding Tip">Coding Tip</option>
-                            <option value="Personal Update">Personal Update</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="postFileInput">Upload Photo (Hardware-Accelerated Auto Compression)</label>
-                        <input type="file" id="postFileInput" accept="image/*" style="cursor: pointer;">
-                        <div id="previewContainer" style="display:none; margin-top: 10px; background:#0b1329; border-radius:8px; padding:8px; text-align:center;">
-                            <img id="imagePreview" alt="Upload Preview" style="max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px;">
-                            <p style="color:#38bdf8; font-size:0.75rem; margin-top:4px; font-family: var(--font-code);">Auto-Compressed for Instant Loading</p>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="postContent">Post Description</label>
-                        <textarea id="postContent" rows="4" placeholder="Apna message yahan likhein..." required></textarea>
-                    </div>
-                    <button type="submit" id="publishBtn" class="btn" style="width: 100%;">Publish Live Post 🚀</button>
-                </form>
-            </section>
+            <!-- 4-Tab Switcher -->
+            <div class="admin-tabs">
+                <button type="button" class="admin-tab-btn active" id="tabBtnUpdates" onclick="switchAdminTab('updates')">
+                    📢 Latest Updates <span class="badge-count" id="updatesCountBadge">0</span>
+                </button>
+                <button type="button" class="admin-tab-btn" id="tabBtnFeed" onclick="switchAdminTab('feed')">
+                    📝 Feed Posts <span class="badge-count" id="feedCountBadge">0</span>
+                </button>
+                <button type="button" class="admin-tab-btn" id="tabBtnProjects" onclick="switchAdminTab('projects')">
+                    🚀 Project Tracker <span class="badge-count" id="projectsCountBadge">0</span>
+                </button>
+                <button type="button" class="admin-tab-btn" id="tabBtnReviews" onclick="switchAdminTab('reviews')">
+                    ⭐ Reviews <span class="badge-count" id="reviewsPendingBadge">0</span>
+                </button>
+            </div>
 
-            <section>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <h3>Manage Published Posts</h3>
-                    <button onclick="loadAdminPosts()" class="btn btn-outline" style="padding: 4px 10px; font-size: 0.85rem;">🔄 Refresh</button>
+            <!-- =========================================================
+                 TAB 1: HOME PAGE LATEST UPDATES
+                 ========================================================= -->
+            <div id="panelUpdates" class="tab-panel active">
+                <section class="card section-highlight-card" style="max-width: 720px; margin: 0 auto 2.5rem auto;">
+                    <h3>📢 Post to Home Page — Latest Updates</h3>
+                    <p style="color: var(--text-muted); font-size: 0.86rem; margin-top: 4px;">
+                        Yahan se post kiya gaya update seedhe Home Page par intro video ke neeche live show hoga.
+                    </p>
+                    <form id="latestUpdateForm" style="margin-top: 1.2rem;">
+                        <div class="form-group">
+                            <label for="updateTitle">Update Title</label>
+                            <input type="text" id="updateTitle" placeholder="e.g. New Website Launch / Special Offer!" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateCategory">Update Badge</label>
+                            <select id="updateCategory">
+                                <option value="Latest Update">Latest Update</option>
+                                <option value="Latest Update • New Project">New Project</option>
+                                <option value="Latest Update • Offer">Special Offer</option>
+                                <option value="Latest Update • Announcement">Announcement</option>
+                                <option value="Latest Update • Tech News">Tech News</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateFileInput">Upload Photo (Auto-Compressed)</label>
+                            <input type="file" id="updateFileInput" accept="image/*" style="cursor: pointer;">
+                            <div id="updatePreviewContainer" style="display:none; margin-top: 10px; background:#0b1329; border-radius:8px; padding:10px; text-align:center;">
+                                <img id="updateImagePreview" alt="Compressed Preview" style="max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px;">
+                                <p id="updateCompressStats" class="compress-stats"></p>
+                                <button type="button" class="remove-img-btn" onclick="clearUpdateImage()">Remove Photo ✕</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateContent">Update Description</label>
+                            <textarea id="updateContent" rows="4" placeholder="Update ki details yahan likhein..." required></textarea>
+                        </div>
+                        <button type="submit" id="publishUpdateBtn" class="btn" style="width: 100%;">Publish to Home Latest Updates 🚀</button>
+                    </form>
+                </section>
+
+                <section>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3>Manage Home Latest Updates</h3>
+                        <button type="button" onclick="loadAllAdminData()" class="btn btn-outline" style="padding: 4px 10px; font-size: 0.85rem;">🔄 Refresh</button>
+                    </div>
+                    <div id="adminLatestUpdatesList"></div>
+                </section>
+            </div>
+
+            <!-- =========================================================
+                 TAB 2: REGULAR PUBLIC FEED POSTS
+                 ========================================================= -->
+            <div id="panelFeed" class="tab-panel">
+                <section class="card" style="max-width: 720px; margin: 0 auto 2.5rem auto;">
+                    <h3>📝 Create New Public Feed Post</h3>
+                    <form id="postForm" style="margin-top: 1rem;">
+                        <div class="form-group">
+                            <label for="postTitle">Post Title</label>
+                            <input type="text" id="postTitle" placeholder="e.g. New Project Completed!" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="postTag">Category / Tag</label>
+                            <select id="postTag">
+                                <option value="Web Project">Web Project</option>
+                                <option value="Announcement">Announcement</option>
+                                <option value="Coding Tip">Coding Tip</option>
+                                <option value="Personal Update">Personal Update</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="postFileInput">Upload Photo (Auto-Compressed)</label>
+                            <input type="file" id="postFileInput" accept="image/*" style="cursor: pointer;">
+                            <div id="previewContainer" style="display:none; margin-top: 10px; background:#0b1329; border-radius:8px; padding:10px; text-align:center;">
+                                <img id="imagePreview" alt="Upload Preview" style="max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px;">
+                                <p id="postCompressStats" class="compress-stats"></p>
+                                <button type="button" class="remove-img-btn" onclick="clearPostImage()">Remove Photo ✕</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="postContent">Post Description</label>
+                            <textarea id="postContent" rows="4" placeholder="Apna message yahan likhein..." required></textarea>
+                        </div>
+                        <button type="submit" id="publishBtn" class="btn" style="width: 100%;">Publish Live Post 🚀</button>
+                    </form>
+                </section>
+
+                <section>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3>Manage All Published Posts</h3>
+                        <button type="button" onclick="loadAllAdminData()" class="btn btn-outline" style="padding: 4px 10px; font-size: 0.85rem;">🔄 Refresh</button>
+                    </div>
+                    <div id="adminPostsList"></div>
+                </section>
+            </div>
+
+            <!-- =========================================================
+                 TAB 3: CLIENT PROJECT STATUS TRACKER MANAGER
+                 ========================================================= -->
+            <div id="panelProjects" class="tab-panel">
+                <section class="card section-highlight-card" style="max-width: 760px; margin: 0 auto 2.5rem auto;">
+                    <h3>🚀 Add New Client Project</h3>
+                    <p style="color: var(--text-muted); font-size: 0.86rem; margin-top: 4px;">
+                        Project create karke unique ID client ko bhej dein. Woh <strong>track.html</strong> par live status dekh sakenge.
+                    </p>
+                    <form id="projectCreateForm" style="margin-top: 1.2rem;">
+                        <div class="two-col-form">
+                            <div class="form-group">
+                                <label for="projId">Project ID *</label>
+                                <input type="text" id="projId" placeholder="e.g. HCS-101" required style="font-family: var(--font-code); text-transform: uppercase;">
+                            </div>
+                            <div class="form-group">
+                                <label for="projClientName">Client Name *</label>
+                                <input type="text" id="projClientName" placeholder="e.g. Vikrant Chaudhary" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="projName">Project Name *</label>
+                            <input type="text" id="projName" placeholder="e.g. E-Commerce Storefront Website" required>
+                        </div>
+
+                        <div class="two-col-form">
+                            <div class="form-group">
+                                <label for="projStage">Current Stage</label>
+                                <select id="projStage" onchange="syncDefaultProgress()">
+                                    <option value="Design">1. Design (UI/UX)</option>
+                                    <option value="Development">2. Development (Coding)</option>
+                                    <option value="Testing">3. Testing &amp; Polish</option>
+                                    <option value="Live">4. Ready / Live</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="projProgress">Progress (%)</label>
+                                <input type="number" id="projProgress" min="0" max="100" value="25" required>
+                            </div>
+                        </div>
+
+                        <div class="two-col-form">
+                            <div class="form-group">
+                                <label for="projDelivery">Expected Delivery Date</label>
+                                <input type="text" id="projDelivery" placeholder="e.g. 30 Dec 2026">
+                            </div>
+                            <div class="form-group">
+                                <label for="projPreviewUrl">Live Preview URL (Optional)</label>
+                                <input type="url" id="projPreviewUrl" placeholder="https://example.netlify.app">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="projNote">Latest Update Note (Client ko dikhega)</label>
+                            <textarea id="projNote" rows="3" placeholder="e.g. Home page aur mobile navigation complete ho gaya hai."></textarea>
+                        </div>
+
+                        <button type="submit" id="createProjectBtn" class="btn" style="width: 100%;">Save &amp; Create Tracker ID 🚀</button>
+                    </form>
+                </section>
+
+                <section>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3>Manage Client Projects</h3>
+                        <button type="button" onclick="loadAdminProjects()" class="btn btn-outline" style="padding: 4px 10px; font-size: 0.85rem;">🔄 Refresh</button>
+                    </div>
+                    <div id="adminProjectsList"></div>
+                </section>
+            </div>
+
+            <!-- =========================================================
+                 TAB 4: LIVE CLIENT REVIEWS APPROVAL
+                 ========================================================= -->
+            <div id="panelReviews" class="tab-panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 8px;">
+                    <div>
+                        <h3>⭐ Client Reviews Moderation</h3>
+                        <p style="color: var(--text-muted); font-size: 0.86rem;">Approve karte hi review seedhe <strong>reviews.html</strong> par live show ho jayega.</p>
+                    </div>
+                    <button type="button" onclick="loadAdminReviews()" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;">🔄 Refresh Reviews</button>
                 </div>
-                <div id="adminPostsList"></div>
-            </section>
+                <div id="adminReviewsList"></div>
+            </div>
 
         </div>
     </main>
@@ -99,7 +373,7 @@
         <div class="container">
             <div class="footer-bottom">
                 <p>&copy; 2026 HarshCode Studio. All Rights Reserved.</p>
-                <p><a href="index.html">Home</a> • <a href="feed.html">Live Feed</a></p>
+                <p><a href="index.html">Home</a> • <a href="track.html">Tracker</a> • <a href="reviews.html">Reviews</a></p>
             </div>
         </div>
     </footer>
@@ -113,6 +387,21 @@
             document.getElementById("pagesDropdown").classList.remove("active");
         });
 
+        function switchAdminTab(tab) {
+            const tabs = {
+                updates: ["tabBtnUpdates", "panelUpdates"],
+                feed: ["tabBtnFeed", "panelFeed"],
+                projects: ["tabBtnProjects", "panelProjects"],
+                reviews: ["tabBtnReviews", "panelReviews"]
+            };
+            Object.keys(tabs).forEach(key => {
+                const isActive = key === tab;
+                document.getElementById(tabs[key][0]).classList.toggle("active", isActive);
+                document.getElementById(tabs[key][1]).classList.toggle("active", isActive);
+            });
+        }
+
+        // Auth Verification (Matches login.html)
         const HASH_AUTH_SIG = "6a0f7c220023a1a5b46d0352efc15053dd5c4ec4d9da8ef7f168fecaa1efd9a9";
         if (localStorage.getItem("harsh_admin_token") !== HASH_AUTH_SIG) {
             window.location.href = "login.html";
@@ -129,63 +418,179 @@
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJiYnJ5cXNodnljcnN0enJ0eXRwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3MTI1MjYsImV4cCI6MjEwNDI4ODUyNn0.WzH2ju9G2nW8iOKnh77OFF0N3G0ECHx1iLBjcPISItc";
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        let optimizedBase64 = "";
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
 
-        // Auto-Compressor for Photos
-        document.getElementById("postFileInput").addEventListener("change", function(e) {
-            const file = e.target.files[0];
-            if (!file) {
-                optimizedBase64 = "";
-                document.getElementById("previewContainer").style.display = "none";
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = function(evt) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement("canvas");
-                    const MAX_WIDTH = 800;
-                    const scale = MAX_WIDTH / img.width;
-                    canvas.width = (img.width > MAX_WIDTH) ? MAX_WIDTH : img.width;
-                    canvas.height = (img.width > MAX_WIDTH) ? (img.height * scale) : img.height;
-                    const ctx = canvas.getContext("2d");
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    optimizedBase64 = canvas.toDataURL("image/jpeg", 0.70);
-                    document.getElementById("imagePreview").src = optimizedBase64;
-                    document.getElementById("previewContainer").style.display = "block";
+        function formatBytes(bytes) {
+            if (bytes < 1024) return bytes + " B";
+            if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+            return (bytes / 1048576).toFixed(2) + " MB";
+        }
+
+        function getTodayFormatted() {
+            return new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+        }
+
+        // =========================================================
+        // PHOTO COMPRESSOR (LATEST UPDATES & FEED)
+        // =========================================================
+        function compressImageFile(file, maxDim = 900, maxTargetBytes = 180 * 1024) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith("image/")) {
+                    reject(new Error("Please select a valid image file."));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error("Image read error."));
+                reader.onload = function(evt) {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error("Unsupported image format."));
+                    img.onload = function() {
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxDim || height > maxDim) {
+                            if (width >= height) {
+                                height = Math.round((height * maxDim) / width);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width * maxDim) / height);
+                                height = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext("2d");
+                        ctx.fillStyle = "#ffffff";
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const qualitySteps = [0.75, 0.65, 0.55, 0.45, 0.35];
+                        let dataUrl = "";
+                        let approxBytes = 0;
+                        for (let q of qualitySteps) {
+                            dataUrl = canvas.toDataURL("image/jpeg", q);
+                            approxBytes = Math.round((dataUrl.length * 3) / 4);
+                            if (approxBytes <= maxTargetBytes) break;
+                        }
+                        const savedPercent = file.size > 0
+                            ? Math.max(0, Math.round((1 - approxBytes / file.size) * 100))
+                            : 0;
+                        resolve({ dataUrl, originalSize: file.size, compressedSize: approxBytes, savedPercent });
+                    };
+                    img.src = evt.target.result;
                 };
-                img.src = evt.target.result;
-            };
-            reader.readAsDataURL(file);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        let updateCompressedBase64 = "";
+        let postCompressedBase64 = "";
+
+        function clearUpdateImage() {
+            updateCompressedBase64 = "";
+            document.getElementById("updateFileInput").value = "";
+            document.getElementById("updatePreviewContainer").style.display = "none";
+            document.getElementById("updateCompressStats").innerText = "";
+        }
+
+        function clearPostImage() {
+            postCompressedBase64 = "";
+            document.getElementById("postFileInput").value = "";
+            document.getElementById("previewContainer").style.display = "none";
+            document.getElementById("postCompressStats").innerText = "";
+        }
+
+        document.getElementById("updateFileInput").addEventListener("change", async function(e) {
+            const file = e.target.files[0];
+            if (!file) { clearUpdateImage(); return; }
+            try {
+                const res = await compressImageFile(file);
+                updateCompressedBase64 = res.dataUrl;
+                document.getElementById("updateImagePreview").src = res.dataUrl;
+                document.getElementById("updateCompressStats").innerText =
+                    `✅ Compressed: ${formatBytes(res.originalSize)} → ${formatBytes(res.compressedSize)} (${res.savedPercent}% smaller)`;
+                document.getElementById("updatePreviewContainer").style.display = "block";
+            } catch (err) {
+                alert(err.message);
+                clearUpdateImage();
+            }
         });
 
-        // Publish Regular Post
+        document.getElementById("postFileInput").addEventListener("change", async function(e) {
+            const file = e.target.files[0];
+            if (!file) { clearPostImage(); return; }
+            try {
+                const res = await compressImageFile(file);
+                postCompressedBase64 = res.dataUrl;
+                document.getElementById("imagePreview").src = res.dataUrl;
+                document.getElementById("postCompressStats").innerText =
+                    `✅ Compressed: ${formatBytes(res.originalSize)} → ${formatBytes(res.compressedSize)} (${res.savedPercent}% smaller)`;
+                document.getElementById("previewContainer").style.display = "block";
+            } catch (err) {
+                alert(err.message);
+                clearPostImage();
+            }
+        });
+
+        // =========================================================
+        // TAB 1 & 2: POSTS & HOME UPDATES
+        // =========================================================
+        document.getElementById("latestUpdateForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById("publishUpdateBtn");
+            btn.disabled = true;
+            btn.innerText = "Uploading to Supabase Cloud...";
+            const newUpdate = {
+                id: Date.now(),
+                title: document.getElementById("updateTitle").value.trim(),
+                tag: document.getElementById("updateCategory").value,
+                img: updateCompressedBase64 || null,
+                content: document.getElementById("updateContent").value.trim(),
+                date: getTodayFormatted()
+            };
+            try {
+                const { error } = await supabaseClient.from("posts").insert([newUpdate]);
+                if (error) throw error;
+                alert("✅ Latest Update Home Page par live publish ho gaya!");
+                this.reset();
+                clearUpdateImage();
+                loadAllAdminData();
+            } catch (err) {
+                alert("Cloud Error: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Publish to Home Latest Updates 🚀";
+            }
+        });
+
         document.getElementById("postForm").addEventListener("submit", async function(e) {
             e.preventDefault();
             const publishBtn = document.getElementById("publishBtn");
             publishBtn.disabled = true;
             publishBtn.innerText = "Syncing to Supabase Cloud...";
-
             const newPost = {
                 id: Date.now(),
                 title: document.getElementById("postTitle").value.trim(),
                 tag: document.getElementById("postTag").value,
-                img: optimizedBase64 || null,
+                img: postCompressedBase64 || null,
                 content: document.getElementById("postContent").value.trim(),
-                date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+                date: getTodayFormatted()
             };
-
             try {
-                const { error } = await supabaseClient
-                    .from('posts')
-                    .insert([newPost]);
-
+                const { error } = await supabaseClient.from("posts").insert([newPost]);
                 if (error) throw error;
                 alert("Post live publish ho gayi! 🚀");
                 this.reset();
-                optimizedBase64 = "";
-                document.getElementById("previewContainer").style.display = "none";
-                loadAdminPosts();
+                clearPostImage();
+                loadAllAdminData();
             } catch (err) {
                 alert("Cloud Error: " + err.message);
             } finally {
@@ -194,60 +599,298 @@
             }
         });
 
-        async function loadAdminPosts() {
-            const container = document.getElementById("adminPostsList");
-            container.innerHTML = "<p style='color:var(--text-muted);'>Loading posts...</p>";
+        function renderAdminPostCard(post) {
+            return `
+                <article class="post-card">
+                    <div class="post-header">
+                        <div>
+                            <span class="post-tag">${escapeHtml(post.tag)}</span>
+                            <h3 style="margin-top:4px;">${escapeHtml(post.title)}</h3>
+                        </div>
+                        <button type="button" onclick="deletePost(${Number(post.id)})" class="btn" style="background:#ef4444; padding: 4px 10px; font-size:0.85rem;">Delete</button>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-muted); font-family:var(--font-code);">📅 ${escapeHtml(post.date)}</div>
+                    ${post.img ? `<div class="post-img-wrapper"><img src="${escapeHtml(post.img)}" class="post-img" alt="Post Photo" loading="lazy"></div>` : ""}
+                    <p style="margin-top:10px; color:var(--text-dark); line-height:1.6; white-space: pre-line;">${escapeHtml(post.content)}</p>
+                </article>
+            `;
+        }
 
+        async function loadAllAdminData() {
+            const updatesContainer = document.getElementById("adminLatestUpdatesList");
+            const feedContainer = document.getElementById("adminPostsList");
+            updatesContainer.innerHTML = "<p style='color:var(--text-muted);'>Loading...</p>";
+            feedContainer.innerHTML = "<p style='color:var(--text-muted);'>Loading...</p>";
             try {
                 const { data: posts, error } = await supabaseClient
-                    .from('posts')
-                    .select('*')
-                    .order('id', { ascending: false });
-
+                    .from("posts")
+                    .select("*")
+                    .order("id", { ascending: false });
                 if (error) throw error;
-                container.innerHTML = "";
-
-                if (!posts || posts.length === 0) {
-                    container.innerHTML = "<p style='color:var(--text-muted);'>No posts found.</p>";
-                    return;
-                }
-
-                posts.forEach(post => {
-                    container.innerHTML += `
-                        <article class="post-card">
-                            <div class="post-header">
-                                <div>
-                                    <span class="post-tag">${post.tag}</span>
-                                    <h3 style="margin-top:4px;">${post.title}</h3>
-                                </div>
-                                <button onclick="deletePost(${post.id})" class="btn" style="background:#ef4444; padding: 4px 10px; font-size:0.85rem;">Delete</button>
-                            </div>
-                            <div style="font-size:0.85rem; color:var(--text-muted); font-family:var(--font-code);">📅 ${post.date}</div>
-                            ${post.img ? `<div class="post-img-wrapper"><img src="${post.img}" class="post-img" alt="Post Photo" loading="lazy"></div>` : ''}
-                            <p style="margin-top:10px; color:var(--text-dark); line-height:1.6;">${post.content}</p>
-                        </article>
-                    `;
-                });
+                const allPosts = posts || [];
+                const homeUpdates = allPosts.filter(p => /^Latest Update/i.test(String(p.tag || "")));
+                document.getElementById("updatesCountBadge").innerText = homeUpdates.length;
+                document.getElementById("feedCountBadge").innerText = allPosts.length;
+                updatesContainer.innerHTML = homeUpdates.length
+                    ? homeUpdates.map(renderAdminPostCard).join("")
+                    : "<p style='color:var(--text-muted);'>Abhi koi Home Page Latest Update nahi hai.</p>";
+                feedContainer.innerHTML = allPosts.length
+                    ? allPosts.map(renderAdminPostCard).join("")
+                    : "<p style='color:var(--text-muted);'>No posts found.</p>";
             } catch (e) {
-                container.innerHTML = "<p style='color:red;'>Failed to load: " + e.message + "</p>";
+                const errHtml = "<p style='color:red;'>Failed to load: " + escapeHtml(e.message) + "</p>";
+                updatesContainer.innerHTML = errHtml;
+                feedContainer.innerHTML = errHtml;
             }
         }
 
         async function deletePost(postId) {
             if (!confirm("Delete karna chahte hain?")) return;
             try {
-                const { error } = await supabaseClient
-                    .from('posts')
-                    .delete()
-                    .eq('id', postId);
+                const { error } = await supabaseClient.from("posts").delete().eq("id", postId);
                 if (error) throw error;
-                loadAdminPosts();
+                loadAllAdminData();
             } catch (err) {
                 alert("Delete failed: " + err.message);
             }
         }
 
-        loadAdminPosts();
+        // =========================================================
+        // TAB 3: CLIENT PROJECT STATUS TRACKER ENGINE
+        // =========================================================
+        function syncDefaultProgress() {
+            const stageDefaults = { Design: 25, Development: 60, Testing: 85, Live: 100 };
+            const stage = document.getElementById("projStage").value;
+            document.getElementById("projProgress").value = stageDefaults[stage] || 25;
+        }
+
+        document.getElementById("projectCreateForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById("createProjectBtn");
+            btn.disabled = true;
+            btn.innerText = "Saving Project...";
+
+            const projIdVal = document.getElementById("projId").value.trim().toUpperCase();
+            const newProj = {
+                id: Date.now(),
+                project_id: projIdVal,
+                client_name: document.getElementById("projClientName").value.trim(),
+                project_name: document.getElementById("projName").value.trim(),
+                stage: document.getElementById("projStage").value,
+                progress: Math.min(100, Math.max(0, Number(document.getElementById("projProgress").value) || 0)),
+                delivery_date: document.getElementById("projDelivery").value.trim() || "TBD",
+                preview_url: document.getElementById("projPreviewUrl").value.trim() || null,
+                note: document.getElementById("projNote").value.trim() || "Project shuru ho gaya hai!",
+                updated_at: getTodayFormatted()
+            };
+
+            try {
+                const { error } = await supabaseClient
+                    .from("client_projects")
+                    .insert([newProj]);
+
+                if (error) throw error;
+                alert(`✅ Project ${projIdVal} created! Client ko link bhej sakte hain.`);
+                this.reset();
+                document.getElementById("projProgress").value = 25;
+                loadAdminProjects();
+            } catch (err) {
+                alert("Error: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Save & Create Tracker ID 🚀";
+            }
+        });
+
+        async function loadAdminProjects() {
+            const container = document.getElementById("adminProjectsList");
+            container.innerHTML = "<p style='color:var(--text-muted);'>Loading client projects...</p>";
+            try {
+                const { data: projects, error } = await supabaseClient
+                    .from("client_projects")
+                    .select("*")
+                    .order("id", { ascending: false });
+
+                if (error) throw error;
+                const list = projects || [];
+                document.getElementById("projectsCountBadge").innerText = list.length;
+
+                // Suggest next ID automatically in empty input
+                const projInput = document.getElementById("projId");
+                if (!projInput.value.trim()) {
+                    projInput.placeholder = `e.g. HCS-${101 + list.length}`;
+                }
+
+                if (list.length === 0) {
+                    container.innerHTML = "<p style='color:var(--text-muted);'>Abhi koi client project nahi hai. Upar form se add karein.</p>";
+                    return;
+                }
+
+                container.innerHTML = list.map(p => `
+                    <div class="project-admin-card">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+                            <div>
+                                <span class="post-tag">${escapeHtml(p.project_id)}</span>
+                                <h4 style="margin-top:5px; font-size:1.1rem; color:var(--text-dark);">${escapeHtml(p.project_name)}</h4>
+                                <p style="font-size:0.86rem; color:var(--text-muted);">👤 ${escapeHtml(p.client_name)} • 📅 Delivery: ${escapeHtml(p.delivery_date || "TBD")} • Updated: ${escapeHtml(p.updated_at || "—")}</p>
+                            </div>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button type="button" onclick="copyTrackLink('${escapeHtml(p.project_id)}')" class="btn btn-outline" style="padding:5px 10px; font-size:0.8rem;">🔗 Copy Link</button>
+                                <button type="button" onclick="deleteProject(${Number(p.id)})" class="btn" style="background:#ef4444; padding:5px 10px; font-size:0.8rem;">Delete</button>
+                            </div>
+                        </div>
+
+                        <div class="project-inline-controls">
+                            <select id="edit-stage-${Number(p.id)}">
+                                <option value="Design" ${p.stage === "Design" ? "selected" : ""}>1. Design</option>
+                                <option value="Development" ${p.stage === "Development" ? "selected" : ""}>2. Development</option>
+                                <option value="Testing" ${p.stage === "Testing" ? "selected" : ""}>3. Testing</option>
+                                <option value="Live" ${p.stage === "Live" ? "selected" : ""}>4. Ready / Live</option>
+                            </select>
+                            <input type="number" id="edit-prog-${Number(p.id)}" min="0" max="100" value="${Number(p.progress) || 0}" placeholder="%">
+                            <input type="url" id="edit-url-${Number(p.id)}" value="${escapeHtml(p.preview_url || "")}" placeholder="Preview URL (optional)">
+                        </div>
+
+                        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                            <input type="text" id="edit-note-${Number(p.id)}" value="${escapeHtml(p.note || "")}" placeholder="Update note for client..." style="flex:1; min-width:200px; padding:0.6rem 0.8rem; border:1px solid var(--border); border-radius:8px; background:var(--bg-light); color:var(--text-dark); font-size:0.88rem;">
+                            <button type="button" onclick="updateProject(${Number(p.id)})" class="btn" style="padding:0.6rem 1.1rem; font-size:0.84rem; background:#10b981;">💾 Save Update</button>
+                        </div>
+                    </div>
+                `).join("");
+            } catch (err) {
+                container.innerHTML = `<p style="color:#dc2626;">Table load error: ${escapeHtml(err.message)}. Check karein ki Supabase me <code>client_projects</code> table bani hai.</p>`;
+            }
+        }
+
+        async function updateProject(id) {
+            const stage = document.getElementById("edit-stage-" + id).value;
+            const progress = Math.min(100, Math.max(0, Number(document.getElementById("edit-prog-" + id).value) || 0));
+            const preview_url = document.getElementById("edit-url-" + id).value.trim() || null;
+            const note = document.getElementById("edit-note-" + id).value.trim();
+
+            try {
+                const { error } = await supabaseClient
+                    .from("client_projects")
+                    .update({ stage, progress, preview_url, note, updated_at: getTodayFormatted() })
+                    .eq("id", id);
+
+                if (error) throw error;
+                alert("✅ Project status live update ho gaya!");
+                loadAdminProjects();
+            } catch (err) {
+                alert("Update failed: " + err.message);
+            }
+        }
+
+        async function deleteProject(id) {
+            if (!confirm("Is project tracker ko delete karna chahte hain?")) return;
+            try {
+                const { error } = await supabaseClient.from("client_projects").delete().eq("id", id);
+                if (error) throw error;
+                loadAdminProjects();
+            } catch (err) {
+                alert("Delete failed: " + err.message);
+            }
+        }
+
+        function copyTrackLink(projectId) {
+            const base = window.location.href.replace(/[^/]*$/, "");
+            const fullUrl = `${base}track.html?id=${encodeURIComponent(projectId)}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(fullUrl).then(() => {
+                    alert("🔗 Client Tracking Link copied:\n" + fullUrl);
+                }).catch(() => {
+                    prompt("Copy this link:", fullUrl);
+                });
+            } else {
+                prompt("Copy this link:", fullUrl);
+            }
+        }
+
+        // =========================================================
+        // TAB 4: LIVE CLIENT REVIEWS APPROVAL ENGINE
+        // =========================================================
+        async function loadAdminReviews() {
+            const container = document.getElementById("adminReviewsList");
+            container.innerHTML = "<p style='color:var(--text-muted);'>Loading client reviews...</p>";
+            try {
+                const { data: reviews, error } = await supabaseClient
+                    .from("client_reviews")
+                    .select("*")
+                    .order("id", { ascending: false });
+
+                if (error) throw error;
+                const list = reviews || [];
+                const pendingList = list.filter(r => r.status !== "approved");
+                const approvedList = list.filter(r => r.status === "approved");
+
+                const badge = document.getElementById("reviewsPendingBadge");
+                badge.innerText = pendingList.length;
+                badge.classList.toggle("pending-alert", pendingList.length > 0);
+
+                if (list.length === 0) {
+                    container.innerHTML = "<p style='color:var(--text-muted);'>Abhi tak kisi client ne online review submit nahi kiya hai.</p>";
+                    return;
+                }
+
+                const ordered = [...pendingList, ...approvedList];
+                container.innerHTML = ordered.map(r => {
+                    const isApproved = r.status === "approved";
+                    const stars = "★".repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)));
+                    return `
+                        <article class="post-card" style="border-left: 4px solid ${isApproved ? "#10b981" : "#f59e0b"};">
+                            <div class="post-header" style="flex-wrap:wrap; gap:8px;">
+                                <div>
+                                    <span class="review-status-pill ${isApproved ? "approved" : "pending"}">${isApproved ? "✓ Live Approved" : "⏳ Pending Approval"}</span>
+                                    <span style="color:var(--star); margin-left:8px; font-size:1rem;">${stars}</span>
+                                    <h4 style="margin-top:6px;">${escapeHtml(r.client_name)} <span style="font-weight:500; font-size:0.85rem; color:var(--text-muted);">(${escapeHtml(r.client_role || "Client")})</span></h4>
+                                </div>
+                                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                    ${isApproved
+                                        ? `<button type="button" onclick="setReviewStatus(${Number(r.id)}, 'pending')" class="btn btn-outline" style="padding:5px 10px; font-size:0.8rem;">⏸️ Hide</button>`
+                                        : `<button type="button" onclick="setReviewStatus(${Number(r.id)}, 'approved')" class="btn" style="background:#10b981; padding:5px 12px; font-size:0.8rem;">✅ Approve &amp; Live</button>`
+                                    }
+                                    <button type="button" onclick="deleteReview(${Number(r.id)})" class="btn" style="background:#ef4444; padding:5px 10px; font-size:0.8rem;">Delete</button>
+                                </div>
+                            </div>
+                            <div style="font-size:0.8rem; color:var(--text-muted); font-family:var(--font-code);">📅 ${escapeHtml(r.created_date || "")}</div>
+                            <p style="margin-top:10px; color:var(--text-dark); line-height:1.6; white-space: pre-line;">"${escapeHtml(r.review_text)}"</p>
+                        </article>
+                    `;
+                }).join("");
+            } catch (err) {
+                container.innerHTML = `<p style="color:#dc2626;">Table load error: ${escapeHtml(err.message)}. Check karein ki Supabase me <code>client_reviews</code> table bani hai.</p>`;
+            }
+        }
+
+        async function setReviewStatus(id, newStatus) {
+            try {
+                const { error } = await supabaseClient
+                    .from("client_reviews")
+                    .update({ status: newStatus })
+                    .eq("id", id);
+                if (error) throw error;
+                loadAdminReviews();
+            } catch (err) {
+                alert("Status change failed: " + err.message);
+            }
+        }
+
+        async function deleteReview(id) {
+            if (!confirm("Is review ko permanently delete karna chahte hain?")) return;
+            try {
+                const { error } = await supabaseClient.from("client_reviews").delete().eq("id", id);
+                if (error) throw error;
+                loadAdminReviews();
+            } catch (err) {
+                alert("Delete failed: " + err.message);
+            }
+        }
+
+        // Initial Load
+        loadAllAdminData();
+        loadAdminProjects();
+        loadAdminReviews();
     </script>
 </body>
 </html>

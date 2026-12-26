@@ -6,26 +6,14 @@
     <title>HarshCode Studio | Harsh Chaudhary Tomar</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         /* Neon Hero with Background Image */
         .hero-bg-wrapper {
             position: relative;
-            width: 100%; 
+            width: 100%;
             overflow: hidden;
         }
-        
-        .hero-bg-image {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            opacity: 0.25;
-            z-index: 0;
-        }
-        
         .hero {
             position: relative;
             z-index: 1;
@@ -35,7 +23,6 @@
             text-align: center;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
-        
         .hero::before {
             content: '';
             position: absolute;
@@ -44,17 +31,13 @@
             animation: rotateGlow 20s linear infinite;
             z-index: 0;
         }
-        
         .hero > * { position: relative; z-index: 1; }
 
-        /* =========================================
-           BEHIND THE CODE — FOUNDER SPOTLIGHT SECTION
-           ========================================= */
+        /* BEHIND THE CODE — FOUNDER SPOTLIGHT SECTION */
         .founder-spotlight {
-            padding: 4rem 0 2.5rem 0;
+            padding: 4rem 0 2rem 0;
             background: var(--bg-light);
         }
-
         .founder-card {
             background: var(--white);
             border: 1px solid var(--border);
@@ -68,7 +51,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .founder-card::before {
             content: '';
             position: absolute;
@@ -78,14 +60,12 @@
             height: 4px;
             background: linear-gradient(90deg, #0284c7, #38bdf8, #0b1329);
         }
-
         .founder-photo-wrap {
             position: relative;
             width: 100%;
             max-width: 280px;
             margin: 0 auto;
         }
-
         .founder-photo-frame {
             width: 100%;
             aspect-ratio: 4 / 5;
@@ -95,7 +75,6 @@
             box-shadow: 0 14px 32px rgba(2, 132, 199, 0.25);
             background: #0b1329;
         }
-
         .founder-photo-frame img {
             width: 100%;
             height: 100%;
@@ -104,11 +83,7 @@
             display: block;
             transition: transform 0.45s ease;
         }
-
-        .founder-photo-frame:hover img {
-            transform: scale(1.05);
-        }
-
+        .founder-photo-frame:hover img { transform: scale(1.05); }
         .founder-status-pill {
             position: absolute;
             bottom: -12px;
@@ -125,7 +100,6 @@
             white-space: nowrap;
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
         }
-
         .founder-tag {
             display: inline-block;
             font-family: var(--font-code);
@@ -139,7 +113,6 @@
             margin-bottom: 0.8rem;
             letter-spacing: 0.5px;
         }
-
         .founder-info h2 {
             font-size: 2rem;
             font-weight: 800;
@@ -147,7 +120,6 @@
             line-height: 1.25;
             margin-bottom: 0.35rem;
         }
-
         .founder-role {
             font-family: var(--font-code);
             font-size: 0.92rem;
@@ -155,21 +127,18 @@
             color: var(--accent);
             margin-bottom: 1rem;
         }
-
         .founder-bio {
             color: var(--text-muted);
             font-size: 0.98rem;
             line-height: 1.7;
             margin-bottom: 1.3rem;
         }
-
         .founder-skills {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
             margin-bottom: 1.6rem;
         }
-
         .skill-chip {
             background: var(--bg-light);
             color: var(--text-dark);
@@ -180,7 +149,6 @@
             font-weight: 600;
             font-family: var(--font-code);
         }
-
         .founder-actions {
             display: flex;
             flex-wrap: wrap;
@@ -188,37 +156,198 @@
             align-items: center;
         }
 
-        /* Mobile Responsive Adjustments */
+        /* LATEST UPDATES SECTION (SUPABASE LIVE SYNC) */
+        .latest-updates-section {
+            padding: 2.5rem 0 2.5rem 0;
+            background: var(--bg-light);
+        }
+        .updates-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+        .updates-heading-wrap h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-top: 6px;
+        }
+        .updates-heading-wrap p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(2, 132, 199, 0.12);
+            color: var(--accent);
+            border: 1px solid rgba(2, 132, 199, 0.25);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            font-family: var(--font-code);
+            letter-spacing: 0.4px;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: livePulse 1.8s infinite;
+        }
+        @keyframes livePulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .updates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .update-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .update-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(2, 132, 199, 0.35);
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+        }
+        .update-card-img-box {
+            width: 100%;
+            height: 210px;
+            background: #0b1329;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+        .update-card-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .update-card:hover .update-card-img-box img { transform: scale(1.04); }
+        .update-img-zoom-hint {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            background: rgba(11, 19, 41, 0.78);
+            color: #e2e8f0;
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: var(--font-code);
+        }
+        .update-card-body {
+            padding: 1.25rem 1.35rem 1.4rem 1.35rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .update-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.7rem;
+            flex-wrap: wrap;
+        }
+        .update-date {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-family: var(--font-code);
+        }
+        .update-card-body h3 {
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 0.55rem;
+        }
+        .update-card-body p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+        .updates-state-box {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: var(--white);
+            border: 1px dashed var(--border);
+            border-radius: 14px;
+            padding: 2rem 1.5rem;
+            color: var(--text-muted);
+        }
+        #updateLightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 10, 18, 0.9);
+            z-index: 9999999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        #updateLightbox.open { display: flex; }
+        #updateLightbox img {
+            max-width: 95vw;
+            max-height: 85vh;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            object-fit: contain;
+        }
+        #updateLightboxClose {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            background: #ffffff;
+            color: #0f172a;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
         @media (max-width: 820px) {
-            .founder-spotlight {
-                padding: 2.8rem 0 1.8rem 0;
-            }
+            .founder-spotlight { padding: 2.8rem 0 1.8rem 0; }
             .founder-card {
                 grid-template-columns: 1fr;
                 text-align: center;
                 padding: 2rem 1.4rem;
                 gap: 2.2rem;
             }
-            .founder-photo-wrap {
-                max-width: 230px;
-            }
-            .founder-info h2 {
-                font-size: 1.6rem;
-            }
-            .founder-skills,
-            .founder-actions {
-                justify-content: center;
-            }
+            .founder-photo-wrap { max-width: 230px; }
+            .founder-info h2 { font-size: 1.6rem; }
+            .founder-skills, .founder-actions { justify-content: center; }
         }
-
+        @media (max-width: 600px) {
+            .updates-heading-wrap h2 { font-size: 1.6rem; }
+            .updates-grid { grid-template-columns: 1fr; }
+        }
         @media (max-width: 480px) {
-            .founder-photo-wrap {
-                max-width: 200px;
-            }
-            .founder-actions .btn {
-                width: 100%;
-                text-align: center;
-            }
+            .founder-photo-wrap { max-width: 200px; }
+            .founder-actions .btn { width: 100%; text-align: center; }
         }
     </style>
 </head>
@@ -237,12 +366,13 @@
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
                 <li class="nav-dropdown" id="pagesDropdown">
-                    <button class="dropdown-btn" onclick="toggleDropdown(event)">Pages ▾</button>
+                    <button type="button" class="dropdown-btn" onclick="toggleDropdown(event)">Pages ▾</button>
                     <div class="dropdown-content" id="dropdownMenu">
                         <a href="services.html">Services</a>
                         <a href="gallery.html">Gallery</a>
                         <a href="feed.html">Posts</a>
                         <a href="reviews.html">Reviews</a>
+                        <a href="track.html">🚀 Track Project</a>
                         <a href="login.html">👤 Admin Portal</a>
                     </div>
                 </li>
@@ -259,11 +389,11 @@
                 
                 <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
                     <a href="services.html" class="btn">Explore My Work</a>
-                    <a href="contact.html" class="btn btn-outline">Let's Talk</a>
+                    <a href="track.html" class="btn btn-outline">🚀 Track Project</a>
                 </div>
 
                 <div class="direct-video-frame" style="margin-top: 3rem;">
-                    <video id="heroVideoPlayer" controls autoplay muted loop playsinline>
+                    <video id="heroVideoPlayer" controls autoplay muted loop playsinline poster="images/photo1.jpeg">
                         <source src="intro.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
@@ -272,22 +402,17 @@
         </section>
     </section>
 
-    <!-- =========================================================
-         BEHIND THE CODE — FOUNDER & DEVELOPER PHOTO SECTION
-         ========================================================= -->
+    <!-- BEHIND THE CODE — FOUNDER SPOTLIGHT SECTION -->
     <section class="founder-spotlight" id="behind-the-code">
         <div class="container">
             <div class="founder-card">
-                <!-- Left: Your Portrait Photo -->
                 <div class="founder-photo-wrap">
                     <div class="founder-photo-frame">
-                        <!-- Apni photo ka naam yahan update karein (e.g. my-profile.jpeg ya images/my-profile.jpeg) -->
                         <img src="images/harshh.jpeg" alt="Harsh Chaudhary Tomar - Founder of HarshCode Studio" onerror="this.onerror=null; this.src='images/my-profile.jpeg';">
                     </div>
                     <span class="founder-status-pill">● Available for Projects</span>
                 </div>
 
-                <!-- Right: Portfolio Intro & Skills -->
                 <div class="founder-info">
                     <span class="founder-tag">// BEHIND THE CODE</span>
                     <h2>Harsh Chaudhary Tomar</h2>
@@ -312,6 +437,35 @@
             </div>
         </div>
     </section>
+
+    <!-- LATEST UPDATES SECTION (SYNCED WITH ADMIN PANEL & SUPABASE) -->
+    <section class="latest-updates-section" id="latest-updates">
+        <div class="container">
+            <div class="updates-top-bar">
+                <div class="updates-heading-wrap">
+                    <span class="live-badge"><span class="live-dot"></span> LIVE UPDATES</span>
+                    <h2>Latest Updates</h2>
+                    <p>HarshCode Studio ke naye projects, offers aur important announcements.</p>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <button type="button" onclick="loadHomeLatestUpdates()" class="btn btn-outline" style="padding: 0.55rem 1rem; font-size: 0.84rem;">🔄 Refresh</button>
+                    <a href="feed.html" class="btn" style="padding: 0.55rem 1.1rem; font-size: 0.84rem;">All Posts →</a>
+                </div>
+            </div>
+
+            <div class="updates-grid" id="homeLatestUpdatesContainer">
+                <div class="updates-state-box">
+                    <p style="font-family: var(--font-code); font-size: 0.9rem;">⏳ Latest updates load ho rahe hain...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fullscreen Image Preview Lightbox -->
+    <div id="updateLightbox" onclick="closeLightbox(event)">
+        <button type="button" id="updateLightboxClose" aria-label="Close preview" onclick="closeLightbox(event)">×</button>
+        <img id="updateLightboxImg" src="" alt="Full Update Photo">
+    </div>
 
     <div class="container" style="margin-top: 1rem;">
         <div class="stats-bar" style="margin-top: 0;">
@@ -361,9 +515,12 @@
         <div class="container" style="text-align: center;">
             <h2>Apne Business Ke Liye Website Chahiye?</h2>
             <p style="color: var(--text-muted); margin: 10px auto 25px auto; max-width: 600px;">
-                Portfolio, e-commerce, ya custom web app—aaj hi connect karein aur apne project start karein!
+                Portfolio, e-commerce, ya custom web app—aaj hi connect karein aur apna project start karein!
             </p>
-            <a href="contact.html" class="btn">📞 Direct Contact Karo</a>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <a href="contact.html" class="btn">📞 Direct Contact Karo</a>
+                <a href="reviews.html" class="btn btn-outline">⭐ Client Reviews Dekhein</a>
+            </div>
         </div>
     </section>
 
@@ -372,8 +529,8 @@
         <div class="footer-grid">
             <div class="footer-col">
                 <h4>HarshCode Studio</h4>
-                <p>Student &amp; Professional Web Developer. Fast, clean aur 100% mobile-friendly business websites.</p>
-                <p style="color: #64748b; font-size: 0.85rem;">📍 Bilari, UP</p>
+                <p>Student &amp; Professional Web Developer. Mai fast, clean aur 100% mobile-friendly business websites create karta hu jo aapke brand ko stand out karein.</p>
+                <p style="color: #64748b; font-size: 0.85rem;">📍 NEAR CO OFFICE , SHAHABAD ROAD BILARI</p>
             </div>
             <div class="footer-col">
                 <h4>Quick Links</h4>
@@ -381,40 +538,48 @@
                     <li><a href="index.html">→ Home</a></li>
                     <li><a href="about.html">→ About Me</a></li>
                     <li><a href="services.html">→ Services</a></li>
-                    <li><a href="gallery.html">→ Gallery</a></li>
-                    <li><a href="feed.html">→ Posts</a></li>
+                    <li><a href="gallery.html">→ Photo Gallery</a></li>
+                    <li><a href="feed.html">→ Posts &amp; Updates</a></li>
+                    <li><a href="reviews.html">→ Customer Reviews</a></li>
+                    <li><a href="track.html">→ Track Project</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Services</h4>
+                <h4>Our Services</h4>
                 <ul>
                     <li><a href="services.html">→ Business Websites</a></li>
-                    <li><a href="services.html">→ Portfolio</a></li>
-                    <li><a href="services.html">→ UI/UX Design</a></li>
-                    <li><a href="services.html">→ Speed Opt</a></li>
+                    <li><a href="services.html">→ Portfolio Websites</a></li>
+                    <li><a href="services.html">→ Mobile UI Design</a></li>
+                    <li><a href="services.html">→ Speed Optimization</a></li>
+                    <li><a href="login.html">→ 👤 Admin Portal</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Contact Info</h4>
+                <h4>Direct Connect</h4>
                 <div class="footer-contact-item">
                     <span>📞</span>
-                    <div><strong>Phone:</strong><a href="tel:9412078091">+91 94120 78091</a></div>
+                    <div><strong style="display:block; font-size: 0.85rem; color:#94a3b8;">Phone:</strong><a href="tel:9412078091">+91 94120 78091</a></div>
                 </div>
                 <div class="footer-contact-item">
                     <span>✉️</span>
-                    <div><strong>Email:</strong><a href="mailto:yubanshhsalklan@gmail.com">Contact</a></div>
+                    <div><strong style="display:block; font-size: 0.85rem; color:#94a3b8;">Email:</strong><a href="mailto:yubanshhsalklan@gmail.com">yubanshhsalklan@gmail.com</a></div>
+                </div>
+                <div class="footer-contact-item">
+                    <span>📸</span>
+                    <div><strong style="display:block; font-size: 0.85rem; color:#94a3b8;">Instagram:</strong><a href="https://instagram.com/yubanshh_chaudhary01" target="_blank" rel="noopener noreferrer">@yubanshh_chaudhary01</a></div>
                 </div>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 HarshCode Studio. All Rights Reserved.</p>
-            <p><a href="contact.html">Get In Touch</a> • <a href="about.html">About</a></p>
+            <p>&copy; 2026 HarshCode Studio. All Rights Reserved. Designed by Harsh Chaudhary Tomar.</p>
+            <p><a href="login.html">Admin Login</a> • <a href="contact.html">Get In Touch</a></p>
         </div>
     </div>
 </footer>
 
+<!-- Srishti Assistant Widget -->
 <div id="srishti-chatbot-widget">
-    <button id="srishti-chat-toggle" aria-label="Open Srishti Assistant"><span id="srishti-toggle-icon">✨</span></button>
+    <button type="button" id="srishti-chat-toggle" aria-label="Open Srishti Assistant"><span id="srishti-toggle-icon">✨</span></button>
     <div id="srishti-chat-window">
         <div class="srishti-chat-header">
             <div class="srishti-avatar">🌸</div>
@@ -425,10 +590,10 @@
                 Hello! MERA NAAM SRISHTI HAI. Main HarshCode Studio ki AI assistant hoon. Website development, pricing, timelines ya Harsh Chaudhary Tomar ke baare me kuch bhi poochein!
             </div>
             <div class="srishti-quick-chips">
-                <button onclick="triggerSrishti('Website Banwane Ka Cost?')">💰 Cost</button>
-                <button onclick="triggerSrishti('Tech Stack Kya Use Karte Ho?')">⚡ Tech Stack</button>
-                <button onclick="triggerSrishti('Kitna Time Lagta Hai?')">⏱️ Timeline</button>
-                <button onclick="triggerSrishti('Direct Harsh Se Kaise Contact Karein?')">📞 Contact</button>
+                <button type="button" onclick="triggerSrishti('Website Banwane Ka Cost?')">💰 Cost</button>
+                <button type="button" onclick="triggerSrishti('Tech Stack Kya Use Karte Ho?')">⚡ Tech Stack</button>
+                <button type="button" onclick="triggerSrishti('Kitna Time Lagta Hai?')">⏱️ Timeline</button>
+                <button type="button" onclick="triggerSrishti('Direct Harsh Se Kaise Contact Karein?')">📞 Contact</button>
             </div>
         </div>
         <form id="srishtiChatForm" class="srishti-chat-footer">
@@ -441,18 +606,168 @@
 <script>
     function toggleDropdown(e) {
         e.stopPropagation();
-        document.getElementById("pagesDropdown").classList.toggle("active");
+        const dd = document.getElementById("pagesDropdown");
+        if (dd) dd.classList.toggle("active");
     }
     window.addEventListener("click", () => {
-        document.getElementById("pagesDropdown").classList.remove("active");
+        const dd = document.getElementById("pagesDropdown");
+        if (dd) dd.classList.remove("active");
     });
 
-    // Elegant avatar fallback if local profile picture fails to load
-    function handleProfileFallback(img) {
-        img.onerror = null;
-        img.parentElement.innerHTML = '<div class="avatar-fallback-text">HC</div>';
+    // Safe Muted Autoplay for Hero Video
+    const video = document.getElementById("heroVideoPlayer");
+    if (video) {
+        video.muted = true;
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+            playPromise.catch(() => {
+                video.muted = true;
+                video.play().catch(() => {});
+            });
+        }
     }
 
+    // SUPABASE CLOUD SYNC: HOME PAGE LATEST UPDATES
+    const SUPABASE_URL = "https://rbbryqshvycrstzrtytp.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJiYnJ5cXNodnljcnN0enJ0eXRwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3MTI1MjYsImV4cCI6MjEwNDI4ODUyNn0.WzH2ju9G2nW8iOKnh77OFF0N3G0ECHx1iLBjcPISItc";
+    let supabaseClient = null;
+    try {
+        if (window.supabase && typeof window.supabase.createClient === "function") {
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+    } catch (e) {
+        console.error("Supabase init error:", e);
+    }
+
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    function formatUpdateTag(rawTag) {
+        if (!rawTag) return "Latest Update";
+        const cleaned = String(rawTag).replace(/^Latest Update\s*[•|-]\s*/i, "").trim();
+        return cleaned || "Latest Update";
+    }
+
+    function openLightbox(imgSrc) {
+        const box = document.getElementById("updateLightbox");
+        const img = document.getElementById("updateLightboxImg");
+        if (!box || !img) return;
+        img.src = imgSrc;
+        box.classList.add("open");
+    }
+
+    function closeLightbox(e) {
+        if (e.target.id === "updateLightbox" || e.target.id === "updateLightboxClose") {
+            document.getElementById("updateLightbox").classList.remove("open");
+            document.getElementById("updateLightboxImg").src = "";
+        }
+    }
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+            const box = document.getElementById("updateLightbox");
+            if (box) box.classList.remove("open");
+        }
+    });
+
+    async function loadHomeLatestUpdates() {
+        const container = document.getElementById("homeLatestUpdatesContainer");
+        if (!container) return;
+
+        if (!supabaseClient) {
+            container.innerHTML = `
+                <div class="updates-state-box">
+                    <p style="color:#dc2626; font-weight:600;">Database library load nahi ho payi. Internet check karein.</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = `
+            <div class="updates-state-box">
+                <p style="font-family: var(--font-code); font-size: 0.9rem;">⏳ Latest updates load ho rahe hain...</p>
+            </div>
+        `;
+
+        try {
+            const { data: updates, error } = await supabaseClient
+                .from("posts")
+                .select("*")
+                .ilike("tag", "Latest Update%")
+                .order("id", { ascending: false })
+                .limit(6);
+
+            if (error) throw error;
+
+            if (!updates || updates.length === 0) {
+                container.innerHTML = `
+                    <div class="updates-state-box">
+                        <p style="font-size: 1rem; font-weight: 600; color: var(--text-dark);">Abhi koi Latest Update publish nahi hua hai.</p>
+                        <p style="font-size: 0.88rem; margin-top: 6px;">Admin panel se naya update post karte hi yahan sabhi devices par live dikhne lagega.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = "";
+            updates.forEach(function(item) {
+                const card = document.createElement("article");
+                card.className = "update-card";
+
+                let imgHtml = "";
+                if (item.img) {
+                    imgHtml = `
+                        <div class="update-card-img-box">
+                            <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}" loading="lazy">
+                            <span class="update-img-zoom-hint">🔍 View</span>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    ${imgHtml}
+                    <div class="update-card-body">
+                        <div class="update-card-meta">
+                            <span class="post-tag">${escapeHtml(formatUpdateTag(item.tag))}</span>
+                            <span class="update-date">📅 ${escapeHtml(item.date || "")}</span>
+                        </div>
+                        <h3>${escapeHtml(item.title)}</h3>
+                        <p>${escapeHtml(item.content)}</p>
+                    </div>
+                `;
+
+                if (item.img) {
+                    const imgBox = card.querySelector(".update-card-img-box");
+                    if (imgBox) {
+                        imgBox.addEventListener("click", function() { openLightbox(item.img); });
+                    }
+                }
+                container.appendChild(card);
+            });
+        } catch (err) {
+            container.innerHTML = `
+                <div class="updates-state-box">
+                    <p style="color:#dc2626; font-weight:600;">Updates load karne me problem aayi.</p>
+                    <button type="button" onclick="loadHomeLatestUpdates()" class="btn" style="margin-top:12px;">🔄 Retry</button>
+                </div>
+            `;
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", loadHomeLatestUpdates);
+    } else {
+        loadHomeLatestUpdates();
+    }
+
+    // Srishti Knowledge Engine
     const srishtiKB = [
         { k: ["cost", "price", "kitne", "paisa", "rate", "fees"], r: "Website pricing estimate:<br>• <strong>Landing Page / Portfolio:</strong> ₹2,500 – ₹5,000<br>• <strong>Business Multi-Page Website:</strong> ₹6,000 – ₹12,000<br>• <strong>Custom Cloud Web App:</strong> ₹12,000+.<br>Direct enquiry ke liye Contact page visit karein!" },
         { k: ["tech", "stack", "technology", "code", "database", "supabase"], r: "HarshCode Studio modern stack use karta hai:<br>• <strong>Frontend:</strong> HTML5, CSS3, Modern JavaScript (ES6+), Tailwind CSS.<br>• <strong>Database:</strong> Supabase (Real-Time Cloud PostgreSQL), IndexedDB.<br>• <strong>Security:</strong> SHA-256 Cryptographic Auth." },
